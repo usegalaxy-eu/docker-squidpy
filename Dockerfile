@@ -14,9 +14,9 @@ RUN apt-get update && apt-get install -y \
 # Set the working directory in the container
 WORKDIR /workspace
 
-# Upgrade pip and install squidpy 1.8.4 with pinned anndata 0.14.0
+# Upgrade pip and install squidpy[leiden] 1.8.4 (includes igraph, leidenalg, spatialleiden) with pinned anndata 0.14.0
 RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir squidpy==1.8.4 anndata==0.14.0
+    && pip install --no-cache-dir "squidpy[leiden]==1.8.4" anndata==0.14.0
 
 # Set the default command to open a bash shell
 CMD ["/bin/bash"]
